@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; --bg: #f5f7f6; --text: #17211d; --link: #0b6b4f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111815; --text: #e6ede9; --link: #6fd3af; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.7 "Leelawadee UI", "Noto Sans Thai", Thonburi, system-ui, sans-serif; }
+main { max-width: 38rem; margin: 0 auto; padding: 18vh 1.5rem 3rem; }
+h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.15; margin: 0 0 1rem; }
+code { overflow-wrap: anywhere; font-size: .9em; }
+a { color: var(--link); }
