@@ -1,7 +1,65 @@
-:root { color-scheme: light dark; --bg: #f5f7f6; --text: #17211d; --link: #0b6b4f; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111815; --text: #e6ede9; --link: #6fd3af; } }
-body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.7 "Leelawadee UI", "Noto Sans Thai", Thonburi, system-ui, sans-serif; }
-main { max-width: 38rem; margin: 0 auto; padding: 18vh 1.5rem 3rem; }
-h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.15; margin: 0 0 1rem; }
-code { overflow-wrap: anywhere; font-size: .9em; }
-a { color: var(--link); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-thai-700-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anuphan"; font-weight: 100 700; font-display: swap; src: url("fonts/anuphan-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Anuphan"; font-weight: 100 700; font-display: swap; src: url("fonts/anuphan-thai-wght-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+:root {
+  --sky: #f9c62f;
+  --navy: #12285a;
+  --teal: #0d666c;
+  --white: #fff;
+  --page: min(1080px, 100vw - 2.5rem);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--navy); color: var(--navy); font: 500 1.125rem/1.7 "Anuphan", "Leelawadee UI", sans-serif; }
+h1, h2, .box { font-family: "Chakra Petch", "Leelawadee UI", sans-serif; font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--sky); overflow-x: clip; }
+
+.intro { width: var(--page); margin: 0 auto; padding: clamp(2rem, 6vh, 4rem) 0 clamp(2.5rem, 6vh, 4rem); }
+h1 { margin: 0 0 1.25rem; font-size: clamp(2.6rem, 12.2vw, 8.6rem); line-height: .95; letter-spacing: -.035em; white-space: nowrap; }
+.lead { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 3rem; }
+.lead p { max-width: 28rem; }
+.status { min-height: 3.4em; }
+
+.ship { width: var(--page); margin: auto auto 0; }
+.deck { display: flex; align-items: flex-end; padding: 0 15% 0 3%; gap: 2.5%; }
+.bridge { display: block; flex: 0 0 18%; }
+.cargo { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.box {
+  height: clamp(3rem, 8vw, 5.4rem); padding: 0 .2rem; border: 0; border-radius: 2px; cursor: pointer;
+  color: var(--ink); font-size: clamp(.78rem, 2.1vw, 1.4rem);
+  background: repeating-linear-gradient(90deg, var(--rib) 0 3px, transparent 3px 14px) var(--paint);
+  transition: transform .18s ease-out;
+}
+.navy { --paint: #12285a; --rib: #1d376f; --ink: #fff; }
+.teal { --paint: #0d666c; --rib: #17757b; --ink: #fff; }
+.white { --paint: #fff; --rib: #e9edf5; --ink: #12285a; }
+/* ตู้ที่เลือกถูกยกขึ้น แถวบนเท่านั้นที่มีที่ว่างให้ยกสูง */
+.box[aria-pressed="true"] { transform: translateY(-14px); }
+.box:nth-child(n+4)[aria-pressed="true"] { transform: none; }
+.box[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
+.box:focus-visible { outline: 3px solid #c7361f; outline-offset: 2px; z-index: 1; }
+.hull { display: block; width: 100%; height: clamp(4rem, 12vw, 8rem); overflow: visible; }
+
+.sea { position: relative; background: var(--navy); color: var(--white); padding: 2.25rem 0 3rem; }
+.sea::before {
+  content: ""; position: absolute; inset: -17px 0 auto; height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18'%3E%3Cpath fill='%2312285a' d='M0 18V2c9 0 9 10 18 10S27 2 36 2s9 10 18 10S63 2 72 2v16z'/%3E%3C/svg%3E") repeat-x;
+}
+.sea-inner { width: var(--page); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+h2 { margin: 0 0 .25rem; font-size: 2rem; line-height: 1.2; }
+.detail { min-height: 8rem; }
+.detail p, .side p { max-width: 30rem; }
+.side a { display: inline-block; margin-top: 1rem; padding: .55rem 1.25rem; background: var(--sky); color: var(--navy); font-weight: 700; text-decoration: none; border-radius: 2px; }
+.side a:hover { background: var(--white); }
+.side a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .lead, .sea-inner { grid-template-columns: 1fr; }
+  .deck { padding: 0 14.5% 0 1%; gap: 1.5%; }
+  .box { font-size: clamp(.7rem, 3vw, 1.2rem); }
+  .bridge { flex-basis: 14%; }
+}
+@media (prefers-reduced-motion: reduce) { .box { transition: none; } }

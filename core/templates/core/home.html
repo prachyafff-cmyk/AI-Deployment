@@ -4,13 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-Deployment</title>
+  <meta name="description" content="เว็บ Django ที่เขียนในเครื่อง ส่งผ่าน GitHub และรันอยู่บน server จริง">
+  <meta name="theme-color" content="#f9c62f">
   <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  <script src="{% static 'core/home.js' %}" defer></script>
 </head>
 <body>
   <main>
-    <h1>AI-Deployment</h1>
-    <p>เว็บ Django ทำงานแล้ว แก้หน้านี้ได้ที่ <code>core/templates/core/home.html</code></p>
-    <a href="{% url 'admin:index' %}">เข้าหน้าผู้ดูแล</a>
+    <header class="intro">
+      <h1>AI-Deployment</h1>
+      <div class="lead">
+        <p>เว็บ Django ที่เขียนในเครื่อง ส่งผ่าน GitHub และรันอยู่บน server จริง</p>
+        <p class="status" id="status" data-url="{% url 'healthz' %}" role="status"></p>
+      </div>
+    </header>
+
+    <div class="ship">
+      <div class="deck">
+        <svg class="bridge" viewBox="0 0 180 230" aria-hidden="true">
+          <path fill="#c7361f" d="M96 0h42v52H96z"/><path fill="#12285a" d="M96 14h42v14H96z"/>
+          <path fill="#fff" d="M28 46h132v184H28z"/><path fill="#fff" d="M8 60h164v44H8z"/>
+          <path fill="#12285a" d="M18 70h30v22H18zM54 70h30v22H54zM90 70h30v22H90zM126 70h36v22h-36z"/>
+          <g fill="#12285a"><circle cx="58" cy="136" r="9"/><circle cx="94" cy="136" r="9"/><circle cx="130" cy="136" r="9"/><circle cx="58" cy="180" r="9"/><circle cx="94" cy="180" r="9"/><circle cx="130" cy="180" r="9"/></g>
+        </svg>
+        <div class="cargo" role="group" aria-label="ส่วนประกอบของเว็บนี้">
+          <button class="box white" type="button" aria-pressed="false" data-text="ตัวกลางเก็บโค้ด แก้ในเครื่องแล้ว push ขึ้นไป จากนั้น server ค่อยดึงลงมา">GitHub</button>
+          <button class="box navy" type="button" aria-pressed="true" data-text="รับคำขอจากผู้เข้าชม เลือกว่าจะตอบด้วยหน้าไหน และมีหน้าผู้ดูแลมาให้พร้อมใช้">Django</button>
+          <button class="box teal" type="button" aria-pressed="false" data-text="ภาษาที่ใช้เขียนทั้งเว็บ ตั้งแต่หน้าแรกไปจนถึงค่าตั้งของระบบ">Python</button>
+          <button class="box teal" type="button" aria-pressed="false" data-text="เปิดเว็บค้างไว้บน server และรับผู้เข้าชมหลายคนพร้อมกัน">Gunicorn</button>
+          <button class="box white" type="button" aria-pressed="false" data-text="เก็บข้อมูลทั้งหมดของเว็บไว้ในไฟล์เดียว ไม่ต้องติดตั้งฐานข้อมูลแยก">SQLite</button>
+          <button class="box navy" type="button" aria-pressed="false" data-text="ส่งไฟล์สไตล์ ฟอนต์ และสคริปต์ของหน้านี้ให้เบราว์เซอร์">WhiteNoise</button>
+        </div>
+      </div>
+      <svg class="hull" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#c7361f" d="M0 0h850l24-26h126l-78 176H48z"/>
+        <path fill="#fff" d="M9 28h967l-6 13H13z"/>
+      </svg>
+    </div>
+
+    <section class="sea" aria-label="รายละเอียด">
+      <div class="sea-inner">
+        <div class="detail" aria-live="polite">
+          <h2 id="detail-name">Django</h2>
+          <p id="detail-text">รับคำขอจากผู้เข้าชม เลือกว่าจะตอบด้วยหน้าไหน และมีหน้าผู้ดูแลมาให้พร้อมใช้</p>
+        </div>
+        <div class="side">
+          <p>กดตู้สินค้าบนเรือเพื่อดูว่าแต่ละส่วนทำอะไร</p>
+          <a href="{% url 'admin:index' %}">เข้าหน้าผู้ดูแล</a>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
